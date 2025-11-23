@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en" class="antialiased">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Trafalgar — Tailwind Converted</title>
+
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Font (Mulish) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Mulish:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+  <script>
+    // Tailwind config: set Mulish as default font and enable dark mode by class
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Mulish', 'ui-sans-serif', 'system-ui']
+          },
+          colors: {
+            trafalgarBlue: '#458FF6',
+            footerStart: '#41b1ed',
+            footerEnd: '#5A98F2'
+          },
+          boxShadow: {
+            'card-lg': '0 10px 30px rgba(2,6,23,0.4)'
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* small non-Tailwind helper for marquee if needed later */
+    @media (min-width: 0px) { html { scroll-behavior: smooth; } }
+  </style>
+</head>
+<body class="bg-white text-slate-900 font-sans">
+
+  <!-- NAVBAR -->
+  <header class="fixed top-0 left-0 right-0 z-50 bg-white/80 backdrop-blur-md shadow-sm">
+    <div class="max-w-6xl mx-auto px-6 md:px-8 py-4 flex items-center justify-between">
+      <!-- Logo -->
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-full bg-trafalgarBlue text-white flex items-center justify-center font-bold">T</div>
+        <div>
+          <div class="text-lg font-semibold">Trafalgar</div>
+          <div class="text-xs text-slate-500">Virtual healthcare for you</div>
+        </div>
+      </div>
+
+      <!-- Links (desktop) -->
+      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-700">
+        <a href="#hero-start" class="hover:text-trafalgarBlue transition">Home</a>
+        <a href="#services" class="hover:text-trafalgarBlue transition">Find a doctor</a>
+        <a href="#apps" class="hover:text-trafalgarBlue transition">Apps</a>
+        <a href="#testimonials" class="hover:text-trafalgarBlue transition">Testimonials</a>
+        <a href="#about" class="hover:text-trafalgarBlue transition">About</a>
+      </nav>
+
+      <!-- Right controls -->
+      <div class="flex items-center gap-3">
+        <a href="#" class="hidden md:inline-block text-sm px-4 py-2 rounded-lg border border-trafalgarBlue text-trafalgarBlue hover:bg-trafalgarBlue hover:text-white transition">Consult</a>
+
+        <!-- mobile menu button -->
+        <button id="mobileToggle" class="md:hidden p-2 rounded-md text-slate-700 hover:bg-slate-100 transition">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8h16M4 16h16"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile menu -->
+    <div id="mobileMenu" class="hidden md:hidden bg-white/95 border-t border-slate-100">
+      <div class="px-6 py-4 flex flex-col gap-2">
+        <a href="#hero-start" class="py-2 text-slate-700 hover:text-trafalgarBlue">Home</a>
+        <a href="#services" class="py-2 text-slate-700 hover:text-trafalgarBlue">Find a doctor</a>
+        <a href="#apps" class="py-2 text-slate-700 hover:text-trafalgarBlue">Apps</a>
+        <a href="#testimonials" class="py-2 text-slate-700 hover:text-trafalgarBlue">Testimonials</a>
+        <a href="#about" class="py-2 text-slate-700 hover:text-trafalgarBlue">About</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="pt-24">
+
+    <!-- HERO -->
+    <section id="hero-start" class="bg-white">
+      <div class="max-w-6xl mx-auto px-6 md:px-8 py-16 md:py-24">
+        <div class="grid md:grid-cols-2 gap-8 items-center">
+          <!-- Text -->
+          <div class="space-y-6">
+            <h1 class="text-4xl md:text-5xl font-extrabold leading-tight">
+              Virtual healthcare<br class="hidden md:block"> for you
+            </h1>
+            <p class="text-lg text-slate-600 max-w-xl">
+              Trafalgar provides progressive, affordable healthcare, accessible on mobile and online for everyone.
+            </p>
+
+            <div class="flex flex-wrap gap-4 mt-4">
+              <a href="#" class="inline-block px-6 py-3 rounded-lg bg-trafalgarBlue text-white font-semibold hover:bg-blue-600 transition transform active:scale-95">Consult today</a>
+              <a href="#services" class="inline-block px-6 py-3 rounded-lg border border-slate-200 text-slate-700 hover:bg-slate-50 transition">How it works</a>
+            </div>
+          </div>
+
+          <!-- Image -->
+          <div class="flex justify-center md:justify-end">
+            <!-- keep same file name -->
+            <img src="./folder/illustration.png" alt="Illustration" class="w-[320px] md:w-[520px] lg:w-[700px] object-contain">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section id="services" class="py-14 bg-slate-50">
+      <div class="max-w-6xl mx-auto px-6 md:px-8">
+        <div class="text-center max-w-3xl mx-auto">
+          <h2 class="text-3xl md:text-4xl font-bold mb-3">Our services</h2>
+          <hr class="w-20 mx-auto border-2 border-trafalgarBlue rounded mb-4">
+          <p class="text-slate-600">We provide the best choices for your health. Adjust it to your needs and consult our qualified doctors to find the right service for you.</p>
+        </div>
+
+        <!-- cards grid -->
+        <div id="cards" class="grid gap-6 md:grid-cols-3 lg:grid-cols-3 mt-8">
+          <!-- card item (repeat six items, keep image filenames same) -->
+          <article class="card-1 bg-white rounded-2xl p-6 shadow-sm hover:shadow-card-lg transform transition hover:-translate-y-2">
+            <img src="./folder/1.png" alt="1" class="w-20 h-20 object-contain mb-4">
+            <h3 class="text-xl font-semibold mb-2">Search doctor</h3>
+            <p class="text-sm text-slate-600">Choose your doctor from thousands of specialists, general and trusted hospitals.</p>
+          </article>
+
+          <article class="card-1 bg-white rounded-2xl p-6 shadow-sm hover:shadow-card-lg transform transition hover:-translate-y-2">
+            <img src="./folder/2.png" alt="2" class="w-20 h-20 object-contain mb-4">
+            <h3 class="text-xl font-semibold mb-2">Virtual consultation</h3>
+            <p class="text-sm text-slate-600">Speak with a doctor online, get prescriptions and follow-ups without visiting a clinic.</p>
+          </article>
+
+          <article class="card-1 bg-white rounded-2xl p-6 shadow-sm hover:shadow-card-lg transform transition hover:-translate-y-2">
+            <img src="./folder/3.png" alt="3" class="w-20 h-20 object-contain mb-4">
+            <h3 class="text-xl font-semibold mb-2">Pharmacy</h3>
+            <p class="text-sm text-slate-600">Order medicines online and have them delivered to your door quickly and safely.</p>
+          </article>
+
+          <article class="card-1 bg-white rounded-2xl p-6 shadow-sm hover:shadow-card-lg transform transition hover:-translate-y-2">
+            <img src="./folder/4.png" alt="4" class="w-20 h-20 object-contain mb-4">
+            <h3 class="text-xl font-semibold mb-2">Lab tests</h3>
+            <p class="text-sm text-slate-600">Book lab tests and get reliable, accurate reports from partnered laboratories.</p>
+          </article>
+
+          <article class="card-1 bg-white rounded-2xl p-6 shadow-sm hover:shadow-card-lg transform transition hover:-translate-y-2">
+            <img src="./folder/5.png" alt="5" class="w-20 h-20 object-contain mb-4">
+            <h3 class="text-xl font-semibold mb-2">Health records</h3>
+            <p class="text-sm text-slate-600">Securely store your medical history and access it anytime from your account.</p>
+          </article>
+
+          <article class="card-1 bg-white rounded-2xl p-6 shadow-sm hover:shadow-card-lg transform transition hover:-translate-y-2">
+            <img src="./folder/6.png" alt="6" class="w-20 h-20 object-contain mb-4">
+            <h3 class="text-xl font-semibold mb-2">Emergency care</h3>
+            <p class="text-sm text-slate-600">Get urgent medical assistance and quick coordination for emergencies.</p>
+          </article>
+        </div>
+
+        <div class="flex justify-center mt-8">
+          <a href="#" class="px-6 py-3 rounded-lg bg-trafalgarBlue text-white hover:bg-blue-600 transition">Learn more</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- TWO-COLUMN INFO SECTION -->
+    <section id="apps" class="py-16">
+      <div class="max-w-6xl mx-auto px-6 md:px-8 grid md:grid-cols-2 gap-8 items-center">
+        <div class="order-2 md:order-1">
+          <img src="./folder/trafalgar-illustration sec02 1.png" alt="illustration" class="w-full object-contain">
+        </div>
+        <div class="order-1 md:order-2">
+          <h3 class="text-3xl font-bold mb-4">Leading healthcare providers</h3>
+          <p class="text-slate-600 mb-4">Trafalgar provides progressive, affordable healthcare accessible on mobile and online for everyone. We take pride in the solutions we deliver.</p>
+          <a href="#" class="inline-block px-5 py-3 rounded-lg bg-trafalgarBlue text-white hover:bg-blue-600 transition">Learn more</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- REVERSE LAYOUT (download apps) -->
+    <section class="py-16 bg-slate-50">
+      <div class="max-w-6xl mx-auto px-6 md:px-8 grid md:grid-cols-2 gap-8 items-center">
+        <div>
+          <h3 class="text-3xl font-bold mb-4">Download our mobile apps</h3>
+          <p class="text-slate-600 mb-4">Download the app and get healthcare services on the go. Easy appointment booking, consultations and records.</p>
+          <a href="#" class="inline-block px-5 py-3 rounded-lg bg-trafalgarBlue text-white hover:bg-blue-600 transition">Learn more</a>
+        </div>
+        <div>
+          <img src="./folder/trafalgar-illustration sec02 1.png" alt="apps" class="w-full object-contain">
+        </div>
+      </div>
+    </section>
+
+    <!-- TESTIMONIAL / CTA -->
+    <section id="testimonials" class="py-16">
+      <div class="max-w-6xl mx-auto px-6 md:px-8 bg-trafalgarBlue text-white rounded-2xl p-8 md:p-12">
+        <h3 class="text-2xl md:text-3xl font-bold text-center mb-6">What our customers are saying</h3>
+
+        <div class="grid md:grid-cols-3 gap-6 items-center">
+          <div class="flex items-center gap-4">
+            <img src="./folder/man.png" alt="customer" class="w-20 h-20 rounded-full object-cover border-4 border-white">
+            <div>
+              <div class="font-semibold">Md. Fuad Abdullah Mahi</div>
+              <div class="text-sm opacity-90">Web Designer</div>
+            </div>
+          </div>
+
+          <div class="md:col-span-2">
+            <p class="text-white/90">“Our dedicated patient engagement app and web portal allow you to access information instantaneously (no tedious forms, long calls, or administrative hassle) and securely.”</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ARTICLES / BLOG CARDS -->
+    <section class="py-16">
+      <div class="max-w-6xl mx-auto px-6 md:px-8">
+        <h3 class="text-3xl font-bold text-center mb-6">Check out our latest article</h3>
+
+        <div class="grid md:grid-cols-3 gap-6">
+          <article class="card-01 bg-white rounded-2xl p-6 shadow-sm hover:shadow-card-lg transform transition hover:-translate-y-2">
+            <img src="./folder/image 2.png" alt="" class="w-full h-44 object-cover rounded-lg mb-4">
+            <h4 class="text-lg font-semibold mb-2">Disease detection, check up in the laboratory</h4>
+            <p class="text-sm text-slate-600 mb-4">In this case, the role of the health laboratory is very important to do a disease detection...</p>
+            <button class="px-4 py-2 rounded-md bg-trafalgarBlue text-white hover:bg-blue-600 transition">Read more</button>
+          </article>
+
+          <article class="card-01 bg-white rounded-2xl p-6 shadow-sm hover:shadow-card-lg transform transition hover:-translate-y-2">
+            <img src="./folder/image 2 (1).png" alt="" class="w-full h-44 object-cover rounded-lg mb-4">
+            <h4 class="text-lg font-semibold mb-2">Disease detection, check up in the laboratory</h4>
+            <p class="text-sm text-slate-600 mb-4">In this case, the role of the health laboratory is very important to do a disease detection...</p>
+            <button class="px-4 py-2 rounded-md bg-trafalgarBlue text-white hover:bg-blue-600 transition">Read more</button>
+          </article>
+
+          <article class="card-01 bg-white rounded-2xl p-6 shadow-sm hover:shadow-card-lg transform transition hover:-translate-y-2">
+            <img src="./folder/image 3.png" alt="" class="w-full h-44 object-cover rounded-lg mb-4">
+            <h4 class="text-lg font-semibold mb-2">Disease detection, check up in the laboratory</h4>
+            <p class="text-sm text-slate-600 mb-4">In this case, the role of the health laboratory is very important to do a disease detection...</p>
+            <button class="px-4 py-2 rounded-md bg-trafalgarBlue text-white hover:bg-blue-600 transition">Read more</button>
+          </article>
+        </div>
+
+        <div class="flex justify-center mt-8">
+          <button class="btn1 px-6 py-3 rounded-lg bg-trafalgarBlue text-white hover:bg-blue-600 transition">View all</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+<!-- FOOTER -->
+<footer class="bg-gradient-to-r from-[#41b1ed] to-[#5A98F2] text-white py-12 mt-12">
+  <div class="max-w-6xl mx-auto px-6 md:px-8 flex flex-col md:flex-row justify-between gap-8">
+    
+    <!-- Left Side -->
+    <div class="md:max-w-sm">
+      <h2 class="flex items-center text-lg font-semibold mb-3">
+        <span class="bg-white text-blue-500 rounded-full w-8 h-8 flex items-center justify-center mr-3 font-bold">T</span>
+        Trafalgar
+      </h2>
+      <p class="text-white/90 leading-relaxed">
+        Trafalgar provides progressive, and affordable healthcare, accessible on mobile and online for everyone.
+      </p>
+      <small class="block mt-4 text-white/80">© Trafalgar PTY LTD 2020. All rights reserved</small>
+    </div>
+
+    <!-- Right Side Links -->
+    <div class="flex flex-wrap gap-12 text-white mt-6 md:mt-0">
+      
+      <!-- Company -->
+      <div>
+        <h3 class="font-semibold mb-3">Company</h3>
+        <ul class="space-y-2 text-white/90">
+          <li><a href="#" class="hover:underline">About</a></li>
+          <li><a href="#" class="hover:underline">Testimonials</a></li>
+          <li><a href="#" class="hover:underline">Find a doctor</a></li>
+          <li><a href="#" class="hover:underline">Apps</a></li>
+        </ul>
+      </div>
+
+      <!-- Region -->
+      <div>
+        <h3 class="font-semibold mb-3">Region</h3>
+        <ul class="space-y-2 text-white/90">
+          <li><a href="#" class="hover:underline">Indonesia</a></li>
+          <li><a href="#" class="hover:underline">Singapore</a></li>
+          <li><a href="#" class="hover:underline">Hongkong</a></li>
+          <li><a href="#" class="hover:underline">Canada</a></li>
+        </ul>
+      </div>
+
+      <!-- Help -->
+      <div>
+        <h3 class="font-semibold mb-3">Help</h3>
+        <ul class="space-y-2 text-white/90">
+          <li><a href="#" class="hover:underline">Help center</a></li>
+          <li><a href="#" class="hover:underline">Contact support</a></li>
+          <li><a href="#" class="hover:underline">Instructions</a></li>
+          <li><a href="#" class="hover:underline">How it works</a></li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</footer>
+
+
+  <!-- SCRIPTS (mobile menu toggle and small UI helpers) -->
+  <script>
+    // Mobile menu toggle
+    const mobileToggle = document.getElementById('mobileToggle');
+    const mobileMenu = document.getElementById('mobileMenu');
+    mobileToggle?.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+
+    // Small accessible focus style toggle for 'Consult today' button (visual)
+    document.querySelectorAll('a, button').forEach(el => {
+      el.addEventListener('focus', () => el.classList.add('ring', 'ring-blue-300', 'ring-opacity-40'));
+      el.addEventListener('blur', () => el.classList.remove('ring', 'ring-blue-300', 'ring-opacity-40'));
+    });
+  </script>
+</body>
+</html>
